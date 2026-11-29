@@ -1,0 +1,59 @@
+{
+ "games": 5000,
+ "seed": 0,
+ "models": "models/retrained",
+ "results": {
+  "heuristic": {
+   "overtake_rate": 0.0,
+   "missed_win_rate": 0.0,
+   "ambiguous_rate": 0.5890185790898073,
+   "counts": {
+    "decisions_with_table": 60229,
+    "ambiguous": 35476,
+    "teammate_winning": 5712,
+    "overtake": 0,
+    "can_win": 3796,
+    "missed_win": 0
+   }
+  },
+  "ToM0": {
+   "overtake_rate": 0.10858257477243173,
+   "missed_win_rate": 0.053122350946595086,
+   "ambiguous_rate": 0.5718307512910211,
+   "counts": {
+    "decisions_with_table": 60030,
+    "ambiguous": 34327,
+    "teammate_winning": 4614,
+    "overtake": 501,
+    "can_win": 3539,
+    "missed_win": 188
+   }
+  },
+  "ToM0+trick": {
+   "overtake_rate": 0.03150741350906096,
+   "missed_win_rate": 0.014992503748125937,
+   "ambiguous_rate": 0.5837267332074454,
+   "counts": {
+    "decisions_with_table": 59312,
+    "ambiguous": 34622,
+    "teammate_winning": 4856,
+    "overtake": 153,
+    "can_win": 3335,
+    "missed_win": 50
+   }
+  },
+  "random": {
+   "overtake_rate": 0.07007973143096936,
+   "missed_win_rate": 0.24470055566989093,
+   "ambiguous_rate": 0.5666357797872,
+   "counts": {
+    "decisions_with_table": 62594,
+    "ambiguous": 35468,
+    "teammate_winning": 4766,
+    "overtake": 334,
+    "can_win": 4859,
+    "missed_win": 1189
+   }
+  }
+ }
+}
