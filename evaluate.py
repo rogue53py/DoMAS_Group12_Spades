@@ -19,12 +19,16 @@ Agent specs (strings)
   random
   heuristic                       simple rule-based player (see HeuristicAgent)
   tom0:<weights.pth>              GRU, input 52 = hand(16) + table(16) + history(16) + seat(4)
+  tom0trick:<weights.pth>         GRU, input 57 = 52 + led suit(4) + teammate currently winning(1)
   tom1:<weights.pth>:<pred.pth>   GRU, input 100 = 52 + predictions for the 3 other players
-  tom1coop:<weights.pth>:<pred.pth>   GRU, input 68 = 52 + prediction for the teammate only (UNVERIFIED layout)
+  tom1coop:<weights.pth>:<pred.pth>   GRU, input 68 = 52 + prediction for the teammate only
+  tom1comp:<weights.pth>:<pred.pth>   GRU, input 68 = 52 + prediction for the next opponent only
   tom1zero:<weights.pth>:<pred.pth>    ablation: a tom1 model whose prediction inputs are replaced by zeros
   tom2:<main.pth>:<belief.pth>:<public.pth>:<backup.pth>   second-order agent (see ToM2Agent):
                                   main 68 inputs, belief model 68, public model 36, ToM0 backup 52
   tom2zero:...                    ablation: ToM2 with its belief-model output replaced by zeros
+                                  add ':coop' at the end when the belief model predicts the teammate
+                                  (models of train_team.py, tom2_coop)
 
 Examples
   python evaluate.py --mode notebook --a tom0:models/spades_model.pth --b random --games 5000
@@ -289,9 +293,17 @@ class GRUAgent(Agent):
             if self.kind == "tom1":
                 x += self.slots
             elif self.kind == "tom1zero":      # ablation: same model, predictions replaced by zeros
-                x += [np.zeros(16)] * 3
+                x += [np.zeros(16)] * ((self.net.n_in - 52) // 16)   # 3 slots (tom1) or 1 (coop/comp)
             elif self.kind == "tom1coop":
                 x.append(self.slot_by_rel.get(2, np.zeros(16)))
+            elif self.kind == "tom1comp":     # opponent-directed: prediction for the next opponent
+                x.append(self.slot_by_rel.get(1, np.zeros(16)))
+        if self.kind == "tom0trick":        # 5 extra inputs: led suit + teammate currently winning
+            led, mate = np.zeros(4), np.zeros(1)
+            if st.table:
+                led[st.led] = 1
+                mate[0] = float(trick_winner(st.table, st.led) == (self.seat + 2) % 4)
+            x += [led, mate]
         logits, self.h = self.net.step(np.concatenate(x), self.h)
         self.played = True
         lg = np.array([logits[c] for c in legal])
@@ -315,8 +327,10 @@ class ToM2Agent(Agent):
     Each of the four networks keeps its own hidden state over the game.
     kind 'tom2zero' is the ablation: p_bel is replaced by zeros before the decision model."""
 
-    def __init__(self, kind, main_path, belief_path, public_path, backup_path, rng, greedy=False, seat_input="own"):
+    def __init__(self, kind, main_path, belief_path, public_path, backup_path, rng, greedy=False, seat_input="own",
+                 selected=1):
         self.kind, self.rng, self.greedy, self.seat_input = kind, rng, greedy, seat_input
+        self.selected = selected      # relative seat predicted by the belief model (1 = next player, 2 = teammate)
         self.main, self.bel = GRUNet.get(main_path), GRUNet.get(belief_path)
         self.pub, self.backup = GRUNet.get(public_path), GRUNet.get(backup_path)
         self.stats = dict(hits=0, n=0, chance=0.0)          # belief model, scored on seat + 1
@@ -359,8 +373,8 @@ class ToM2Agent(Agent):
             p_pub, n_pub = self._masked_probs(lp, (st.histhot + st.tablehot) == 0)
             lb, self.h_bel = self.bel.step(np.concatenate([hand, st.tablehot, st.histhot, p_pub, me]), self.h_bel)
             p_bel, n_bel = self._masked_probs(lb, (st.histhot + st.tablehot + hand) == 0)
-            self.pending[(self.seat + 1) % 4] = (p_bel, n_bel, "bel")
-            self.pending[(self.seat + 2) % 4] = (p_pub, n_pub, "pub")
+            self.pending[(self.seat + self.selected) % 4] = (p_bel, n_bel, "bel")
+            self.pending[(self.seat + 3 - self.selected) % 4] = (p_pub, n_pub, "pub")
             extra = np.zeros(16) if self.kind == "tom2zero" else p_bel
             x = np.concatenate([hand, st.tablehot, st.histhot, np.eye(4)[pos_in], extra])
             logits, self.h_main = self.main.step(x, self.h_main)
@@ -381,12 +395,13 @@ def make_agent(spec, rng, greedy=False, seat_input="own"):
         return RandomAgent(rng)
     if kind == "heuristic":
         return HeuristicAgent()
-    if kind == "tom0":
-        return GRUAgent("tom0", parts[1], None, rng, greedy, seat_input)
-    if kind in ("tom1", "tom1coop", "tom1zero"):
+    if kind in ("tom0", "tom0trick"):
+        return GRUAgent(kind, parts[1], None, rng, greedy, seat_input)
+    if kind in ("tom1", "tom1coop", "tom1comp", "tom1zero"):
         return GRUAgent(kind, parts[1], parts[2], rng, greedy, seat_input)
     if kind in ("tom2", "tom2zero"):
-        return ToM2Agent(kind, parts[1], parts[2], parts[3], parts[4], rng, greedy, seat_input)
+        sel = 2 if len(parts) > 5 and parts[5] == "coop" else 1
+        return ToM2Agent(kind, parts[1], parts[2], parts[3], parts[4], rng, greedy, seat_input, sel)
     raise ValueError(f"unknown agent spec {spec!r}")
 
 
@@ -580,6 +595,37 @@ def standard_suite(models, games, seed):
     return _run_jobs(jobs, games, seed)
 
 
+def retrained_suite(models, games, seed):
+    """All team matchups of the report, with the models of train_team.py (models/retrained/)."""
+    R = lambda f: os.path.join(models, "retrained", f)
+    P2 = os.path.join(models, "opponent_prediction_model_revised.pth")
+    t0 = R("spades_model_ToM0_team.pth")
+    jobs = [
+        ("team", f"tom0:{t0}", "random", {}),
+        ("team", "heuristic", "random", {}),
+        ("team", f"tom0:{t0}", "heuristic", {}),
+        ("team", f"tom0:{t0}", f"tom0:{t0}", {}),
+    ]
+    tt = R("spades_model_ToM0_team_trick.pth")
+    if os.path.exists(tt):                       # extra check: ToM0 with trick information
+        jobs += [("team", f"tom0trick:{tt}", "random", {}),
+                 ("team", f"tom0trick:{tt}", "heuristic", {}),
+                 ("team", f"tom0trick:{tt}", f"tom0:{t0}", {})]
+    for d in ("coop", "comp"):
+        w = R(f"spades_model_ToM1_team_{d}.pth")
+        jobs += [("team", f"tom1{d}:{w}:{P2}", f"tom0:{t0}", {}),
+                 ("team", f"tom1zero:{w}:{P2}", f"tom0:{t0}", {}),
+                 ("team", f"tom1{d}:{w}:{P2}", "heuristic", {})]
+    for d in ("coop", "comp"):
+        parts = [R(f"spades_model_ToM2_team_{d}_base.pth"), R(f"spades_model_ToM2_1_team_{d}.pth"),
+                 R(f"spades_model_ToM2_2_team_{d}.pth"), t0]
+        tail = ":coop" if d == "coop" else ""
+        jobs += [("team", "tom2:" + ":".join(parts) + tail, f"tom0:{t0}", {}),
+                 ("team", "tom2zero:" + ":".join(parts) + tail, f"tom0:{t0}", {}),
+                 ("team", "tom2:" + ":".join(parts) + tail, "heuristic", {})]
+    return _run_jobs(jobs, games, seed)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["notebook", "team"], default="team")
@@ -589,17 +635,18 @@ def main():
     ap.add_argument("--greedy", action="store_true", help="play the arg-max card instead of sampling")
     ap.add_argument("--seat-input", choices=["own", "player0"], default="own",
                     help="seat one-hot given to opponents: own seat, or seat 0's position (notebook quirk)")
-    ap.add_argument("--suite", nargs="?", const="standard", choices=["standard", "tom2"],
-                    help="run a set of matchups: 'standard' (ToM0/ToM1, default) or 'tom2'")
+    ap.add_argument("--suite", nargs="?", const="standard", choices=["standard", "tom2", "retrained"],
+                    help="run a set of matchups: 'standard' (ToM0/ToM1, default), 'tom2', or 'retrained' "
+                         "(team models of train_team.py)")
     ap.add_argument("--models", default="models")
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
 
     if args.suite:
-        fn = standard_suite if args.suite == "standard" else tom2_suite
+        fn = {"standard": standard_suite, "tom2": tom2_suite, "retrained": retrained_suite}[args.suite]
         res = fn(args.models, args.games, args.seed)
         os.makedirs(args.out, exist_ok=True)
-        name = "suite.json" if args.suite == "standard" else "suite_tom2.json"
+        name = {"standard": "suite.json", "tom2": "suite_tom2.json", "retrained": "suite_retrained.json"}[args.suite]
         with open(os.path.join(args.out, name), "w") as f:
             json.dump(dict(games=args.games, seed=args.seed, results=res), f, indent=1, default=float)
         print(f"saved {args.out}/{name}")

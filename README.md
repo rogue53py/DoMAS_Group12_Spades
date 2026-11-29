@@ -71,8 +71,25 @@ python evaluate.py --mode notebook --a "tom2:models/spades_model_ToM2_base.pth:m
 
 The `*zero` variants are the ablation: the same agent with its prediction inputs set to zero.
 
-## Notes
-The training code for the team models (`*_team*`) is not in this repository. Their evaluation therefore assumes:
-- the same input layout as the individual models;
-- teammates in seats 0+2 vs 1+3;
-- the revised prediction models for the team ToM1/ToM2 agents.
+## Training the team models
+The original training code for the team models (`*_team*`) was not kept. `train_team.py` rebuilds it from
+the notebook and the method section of the report (same game, GRU, inputs, masking, Adam with learning
+rate 0.001, 300,000 games per model, team reward (tA - tB) / 4). Retrained models are written to
+`models/retrained/`, so the original models are never overwritten.
+```
+python train_team.py --stage tom0          # ToM0 team model (needed first)
+python train_team.py --stage tom1_coop     # ToM1, teammate-directed
+python train_team.py --stage tom1_comp     # ToM1, opponent-directed
+python train_team.py --stage tom2_coop     # ToM2, teammate-directed
+python train_team.py --stage tom2_comp     # ToM2, opponent-directed
+python train_team.py --stage tom0_trick    # extra check: ToM0 + led suit + "teammate is winning"
+python evaluate.py --suite retrained --games 5000 > results/suite_retrained.txt
+python analyse_heuristic.py --games 5000 --models models/retrained
+```
+`analyse_heuristic.py` measures why the heuristic beats the learned agents: how often an agent playing
+last overtakes its winning teammate or misses a possible win, and how often the input of the GRU agents
+(cards on the table without their order) does not show whether the teammate or an opponent is winning.
+
+Differences with the notebook: every player gets its own position in the trick as input (the notebook
+gave the opponents the position of player 0), and the team ToM1 agents use the notebook's prediction
+model (`opponent_prediction_model_revised.pth`).
