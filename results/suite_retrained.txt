@@ -1,0 +1,133 @@
+tom0:models/retrained/spades_model_ToM0_team.pth  vs  random  [team, 10000 games]
+  win rate (ties split): 56.4% ±0.5
+  tricks won by A: 2.203 ±0.012 (of 4, per team)
+  trick margin A-B: +0.406 ±0.024   tie rate: 30.8% 
+  (6s)
+
+heuristic  vs  random  [team, 10000 games]
+  win rate (ties split): 62.9% ±0.5
+  tricks won by A: 2.349 ±0.012 (of 4, per team)
+  trick margin A-B: +0.698 ±0.023   tie rate: 29.9% 
+  (1s)
+
+tom0:models/retrained/spades_model_ToM0_team.pth  vs  heuristic  [team, 10000 games]
+  win rate (ties split): 44.9% ±0.4
+  tricks won by A: 1.897 ±0.012 (of 4, per team)
+  trick margin A-B: -0.206 ±0.023   tie rate: 30.2% 
+  (5s)
+
+tom0:models/retrained/spades_model_ToM0_team.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 50.0% ±0.2
+  tricks won by A: 2.003 ±0.005 (of 4, per team)
+  trick margin A-B: +0.006 ±0.011   tie rate: 28.3% 
+  (8s)
+
+tom0trick:models/retrained/spades_model_ToM0_team_trick.pth  vs  random  [team, 10000 games]
+  win rate (ties split): 61.6% ±0.5
+  tricks won by A: 2.345 ±0.012 (of 4, per team)
+  trick margin A-B: +0.690 ±0.024   tie rate: 30.3% 
+  (5s)
+
+tom0trick:models/retrained/spades_model_ToM0_team_trick.pth  vs  heuristic  [team, 10000 games]
+  win rate (ties split): 50.0% ±0.3
+  tricks won by A: 2.032 ±0.009 (of 4, per team)
+  trick margin A-B: +0.064 ±0.018   tie rate: 32.1% 
+  (5s)
+
+tom0trick:models/retrained/spades_model_ToM0_team_trick.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 54.3% ±0.4
+  tricks won by A: 2.103 ±0.011 (of 4, per team)
+  trick margin A-B: +0.205 ±0.021   tie rate: 28.2% 
+  (8s)
+
+tom1coop:models/retrained/spades_model_ToM1_team_coop.pth:models/opponent_prediction_model_revised.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 52.3% ±0.4
+  tricks won by A: 2.054 ±0.010 (of 4, per team)
+  trick margin A-B: +0.108 ±0.020   tie rate: 30.1%
+  predictor: next-card accuracy 28.5% vs uniform-guess level 22.5% (n=240000) 
+  (17s)
+
+tom1zero:models/retrained/spades_model_ToM1_team_coop.pth:models/opponent_prediction_model_revised.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 52.3% ±0.4
+  tricks won by A: 2.055 ±0.010 (of 4, per team)
+  trick margin A-B: +0.110 ±0.020   tie rate: 30.0%
+  predictor: next-card accuracy 28.4% vs uniform-guess level 22.5% (n=240000) 
+  (19s)
+
+tom1coop:models/retrained/spades_model_ToM1_team_coop.pth:models/opponent_prediction_model_revised.pth  vs  heuristic  [team, 10000 games]
+  win rate (ties split): 47.2% ±0.4
+  tricks won by A: 1.961 ±0.010 (of 4, per team)
+  trick margin A-B: -0.079 ±0.021   tie rate: 33.1%
+  predictor: next-card accuracy 30.1% vs uniform-guess level 22.5% (n=240000) 
+  (21s)
+
+tom1comp:models/retrained/spades_model_ToM1_team_comp.pth:models/opponent_prediction_model_revised.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 52.6% ±0.4
+  tricks won by A: 2.064 ±0.010 (of 4, per team)
+  trick margin A-B: +0.129 ±0.020   tie rate: 29.7%
+  predictor: next-card accuracy 28.2% vs uniform-guess level 22.5% (n=240000) 
+  (19s)
+
+tom1zero:models/retrained/spades_model_ToM1_team_comp.pth:models/opponent_prediction_model_revised.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 52.5% ±0.4
+  tricks won by A: 2.062 ±0.010 (of 4, per team)
+  trick margin A-B: +0.123 ±0.020   tie rate: 29.9%
+  predictor: next-card accuracy 28.2% vs uniform-guess level 22.5% (n=240000) 
+  (20s)
+
+tom1comp:models/retrained/spades_model_ToM1_team_comp.pth:models/opponent_prediction_model_revised.pth  vs  heuristic  [team, 10000 games]
+  win rate (ties split): 47.0% ±0.4
+  tricks won by A: 1.955 ±0.010 (of 4, per team)
+  trick margin A-B: -0.090 ±0.021   tie rate: 33.4%
+  predictor: next-card accuracy 29.6% vs uniform-guess level 22.5% (n=240000) 
+  (17s)
+
+tom2:models/retrained/spades_model_ToM2_team_coop_base.pth:models/retrained/spades_model_ToM2_1_team_coop.pth:models/retrained/spades_model_ToM2_2_team_coop.pth:models/retrained/spades_model_ToM0_team.pth:coop  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 51.6% ±0.4
+  tricks won by A: 2.033 ±0.010 (of 4, per team)
+  trick margin A-B: +0.065 ±0.020   tie rate: 29.8%
+  belief model (next player): next-card accuracy 39.7% vs uniform-guess level 20.1% (n=40000)
+  public model (seat+2): accuracy 26.6% vs uniform-guess level 14.4%   decisions made by ToM2 path: 50% (rest: ToM0 backup) 
+  (12s)
+
+tom2zero:models/retrained/spades_model_ToM2_team_coop_base.pth:models/retrained/spades_model_ToM2_1_team_coop.pth:models/retrained/spades_model_ToM2_2_team_coop.pth:models/retrained/spades_model_ToM0_team.pth:coop  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 51.4% ±0.4
+  tricks won by A: 2.030 ±0.010 (of 4, per team)
+  trick margin A-B: +0.061 ±0.020   tie rate: 29.6%
+  belief model (next player): next-card accuracy 39.8% vs uniform-guess level 20.1% (n=40000)
+  public model (seat+2): accuracy 26.7% vs uniform-guess level 14.4%   decisions made by ToM2 path: 50% (rest: ToM0 backup) 
+  (11s)
+
+tom2:models/retrained/spades_model_ToM2_team_coop_base.pth:models/retrained/spades_model_ToM2_1_team_coop.pth:models/retrained/spades_model_ToM2_2_team_coop.pth:models/retrained/spades_model_ToM0_team.pth:coop  vs  heuristic  [team, 10000 games]
+  win rate (ties split): 46.4% ±0.4
+  tricks won by A: 1.938 ±0.011 (of 4, per team)
+  trick margin A-B: -0.124 ±0.021   tie rate: 33.3%
+  belief model (next player): next-card accuracy 32.9% vs uniform-guess level 20.2% (n=40000)
+  public model (seat+2): accuracy 20.2% vs uniform-guess level 14.5%   decisions made by ToM2 path: 50% (rest: ToM0 backup) 
+  (8s)
+
+tom2:models/retrained/spades_model_ToM2_team_comp_base.pth:models/retrained/spades_model_ToM2_1_team_comp.pth:models/retrained/spades_model_ToM2_2_team_comp.pth:models/retrained/spades_model_ToM0_team.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 51.6% ±0.4
+  tricks won by A: 2.034 ±0.010 (of 4, per team)
+  trick margin A-B: +0.067 ±0.019   tie rate: 29.8%
+  belief model (next player): next-card accuracy 37.9% vs uniform-guess level 20.2% (n=40000)
+  public model (seat+2): accuracy 28.0% vs uniform-guess level 14.4%   decisions made by ToM2 path: 50% (rest: ToM0 backup) 
+  (10s)
+
+tom2zero:models/retrained/spades_model_ToM2_team_comp_base.pth:models/retrained/spades_model_ToM2_1_team_comp.pth:models/retrained/spades_model_ToM2_2_team_comp.pth:models/retrained/spades_model_ToM0_team.pth  vs  tom0:models/retrained/spades_model_ToM0_team.pth  [team, 10000 games]
+  win rate (ties split): 51.6% ±0.4
+  tricks won by A: 2.033 ±0.010 (of 4, per team)
+  trick margin A-B: +0.066 ±0.019   tie rate: 29.8%
+  belief model (next player): next-card accuracy 37.9% vs uniform-guess level 20.1% (n=40000)
+  public model (seat+2): accuracy 27.9% vs uniform-guess level 14.4%   decisions made by ToM2 path: 50% (rest: ToM0 backup) 
+  (11s)
+
+tom2:models/retrained/spades_model_ToM2_team_comp_base.pth:models/retrained/spades_model_ToM2_1_team_comp.pth:models/retrained/spades_model_ToM2_2_team_comp.pth:models/retrained/spades_model_ToM0_team.pth  vs  heuristic  [team, 10000 games]
+  win rate (ties split): 45.2% ±0.4
+  tricks won by A: 1.901 ±0.010 (of 4, per team)
+  trick margin A-B: -0.198 ±0.021   tie rate: 33.4%
+  belief model (next player): next-card accuracy 30.4% vs uniform-guess level 20.3% (n=40000)
+  public model (seat+2): accuracy 24.6% vs uniform-guess level 14.5%   decisions made by ToM2 path: 50% (rest: ToM0 backup) 
+  (7s)
+
+saved results/suite_retrained.json

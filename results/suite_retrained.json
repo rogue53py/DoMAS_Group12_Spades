@@ -1,0 +1,502 @@
+{
+ "games": 5000,
+ "seed": 0,
+ "results": [
+  {
+   "mode": "team",
+   "a": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "b": "random",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.2032,
+    0.012153523951187427
+   ],
+   "margin": [
+    0.4064,
+    0.024307047902374854
+   ],
+   "win_rate": [
+    0.5637,
+    0.004804864718615171
+   ],
+   "tie_rate": 0.3076,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "heuristic",
+   "b": "random",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.3491,
+    0.011701539234856794
+   ],
+   "margin": [
+    0.6982,
+    0.023403078469713588
+   ],
+   "win_rate": [
+    0.6291,
+    0.004908965688373257
+   ],
+   "tie_rate": 0.2988,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "b": "heuristic",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    1.8971,
+    0.011625188421267243
+   ],
+   "margin": [
+    -0.2058,
+    0.023250376842534486
+   ],
+   "win_rate": [
+    0.44935,
+    0.004467533811452499
+   ],
+   "tie_rate": 0.3017,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0028,
+    0.0054175335998276055
+   ],
+   "margin": [
+    0.0056,
+    0.010835067199655211
+   ],
+   "win_rate": [
+    0.4998,
+    0.0021247946295215284
+   ],
+   "tie_rate": 0.2828,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom0trick:models/retrained/spades_model_ToM0_team_trick.pth",
+   "b": "random",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.3451,
+    0.012211753503142957
+   ],
+   "margin": [
+    0.6902,
+    0.024423507006285917
+   ],
+   "win_rate": [
+    0.61565,
+    0.004895593213430041
+   ],
+   "tie_rate": 0.3027,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom0trick:models/retrained/spades_model_ToM0_team_trick.pth",
+   "b": "heuristic",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0322,
+    0.008981170713034874
+   ],
+   "margin": [
+    0.0644,
+    0.01796234142606975
+   ],
+   "win_rate": [
+    0.4997,
+    0.0033323228724637813
+   ],
+   "tie_rate": 0.3214,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom0trick:models/retrained/spades_model_ToM0_team_trick.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.1026,
+    0.010551363609107701
+   ],
+   "margin": [
+    0.2052,
+    0.021102727218215402
+   ],
+   "win_rate": [
+    0.54255,
+    0.004045988720219673
+   ],
+   "tie_rate": 0.2823,
+   "predictor": null,
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom1coop:models/retrained/spades_model_ToM1_team_coop.pth:models/opponent_prediction_model_revised.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0539,
+    0.009892478014989744
+   ],
+   "margin": [
+    0.1078,
+    0.019784956029979487
+   ],
+   "win_rate": [
+    0.52265,
+    0.0038511220158489123
+   ],
+   "tie_rate": 0.3007,
+   "predictor": {
+    "accuracy": 0.28475,
+    "chance": 0.2251705922317619,
+    "n": 240000
+   },
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom1zero:models/retrained/spades_model_ToM1_team_coop.pth:models/opponent_prediction_model_revised.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0548,
+    0.009871176643788043
+   ],
+   "margin": [
+    0.1096,
+    0.019742353287576085
+   ],
+   "win_rate": [
+    0.5227,
+    0.0038321416269613286
+   ],
+   "tie_rate": 0.3,
+   "predictor": {
+    "accuracy": 0.2843041666666667,
+    "chance": 0.22517823112065102,
+    "n": 240000
+   },
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom1coop:models/retrained/spades_model_ToM1_team_coop.pth:models/opponent_prediction_model_revised.pth",
+   "b": "heuristic",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    1.9607,
+    0.010468456579641143
+   ],
+   "margin": [
+    -0.0786,
+    0.020936913159282287
+   ],
+   "win_rate": [
+    0.4722,
+    0.004050749718985013
+   ],
+   "tie_rate": 0.331,
+   "predictor": {
+    "accuracy": 0.3010333333333333,
+    "chance": 0.22521908760213288,
+    "n": 240000
+   },
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom1comp:models/retrained/spades_model_ToM1_team_comp.pth:models/opponent_prediction_model_revised.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0644,
+    0.009783426161130366
+   ],
+   "margin": [
+    0.1288,
+    0.01956685232226073
+   ],
+   "win_rate": [
+    0.5259,
+    0.0038013846642865777
+   ],
+   "tie_rate": 0.2968,
+   "predictor": {
+    "accuracy": 0.28185,
+    "chance": 0.22499503667620768,
+    "n": 240000
+   },
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom1zero:models/retrained/spades_model_ToM1_team_comp.pth:models/opponent_prediction_model_revised.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0615,
+    0.009834940512833729
+   ],
+   "margin": [
+    0.123,
+    0.01966988102566746
+   ],
+   "win_rate": [
+    0.5249,
+    0.003803991586110232
+   ],
+   "tie_rate": 0.2988,
+   "predictor": {
+    "accuracy": 0.2818625,
+    "chance": 0.22499614778731872,
+    "n": 240000
+   },
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom1comp:models/retrained/spades_model_ToM1_team_comp.pth:models/opponent_prediction_model_revised.pth",
+   "b": "heuristic",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    1.9552,
+    0.01040540885952622
+   ],
+   "margin": [
+    -0.0896,
+    0.02081081771905244
+   ],
+   "win_rate": [
+    0.4704,
+    0.004014703515536799
+   ],
+   "tie_rate": 0.3336,
+   "predictor": {
+    "accuracy": 0.29607916666666667,
+    "chance": 0.22519767556509598,
+    "n": 240000
+   },
+   "tom2": null
+  },
+  {
+   "mode": "team",
+   "a": "tom2:models/retrained/spades_model_ToM2_team_coop_base.pth:models/retrained/spades_model_ToM2_1_team_coop.pth:models/retrained/spades_model_ToM2_2_team_coop.pth:models/retrained/spades_model_ToM0_team.pth:coop",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0327,
+    0.009788454723620846
+   ],
+   "margin": [
+    0.0654,
+    0.01957690944724169
+   ],
+   "win_rate": [
+    0.5157,
+    0.0037427437033927197
+   ],
+   "tie_rate": 0.2982,
+   "predictor": {
+    "accuracy": 0.39745,
+    "chance": 0.20121238636363878,
+    "n": 40000
+   },
+   "tom2": {
+    "tom2_share": 0.5,
+    "public_accuracy": 0.266275,
+    "public_chance": 0.1442771645021658,
+    "n": 40000
+   }
+  },
+  {
+   "mode": "team",
+   "a": "tom2zero:models/retrained/spades_model_ToM2_team_coop_base.pth:models/retrained/spades_model_ToM2_1_team_coop.pth:models/retrained/spades_model_ToM2_2_team_coop.pth:models/retrained/spades_model_ToM0_team.pth:coop",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0304,
+    0.009760746478787604
+   ],
+   "margin": [
+    0.0608,
+    0.019521492957575208
+   ],
+   "win_rate": [
+    0.5145,
+    0.003761814850599912
+   ],
+   "tie_rate": 0.296,
+   "predictor": {
+    "accuracy": 0.3978,
+    "chance": 0.20128585858586098,
+    "n": 40000
+   },
+   "tom2": {
+    "tom2_share": 0.5,
+    "public_accuracy": 0.26665,
+    "public_chance": 0.14431462391775027,
+    "n": 40000
+   }
+  },
+  {
+   "mode": "team",
+   "a": "tom2:models/retrained/spades_model_ToM2_team_coop_base.pth:models/retrained/spades_model_ToM2_1_team_coop.pth:models/retrained/spades_model_ToM2_2_team_coop.pth:models/retrained/spades_model_ToM0_team.pth:coop",
+   "b": "heuristic",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    1.9381,
+    0.010538433523110737
+   ],
+   "margin": [
+    -0.1238,
+    0.021076867046221474
+   ],
+   "win_rate": [
+    0.46425,
+    0.0040252745977283864
+   ],
+   "tie_rate": 0.3329,
+   "predictor": {
+    "accuracy": 0.329175,
+    "chance": 0.20175641414141696,
+    "n": 40000
+   },
+   "tom2": {
+    "tom2_share": 0.5,
+    "public_accuracy": 0.2022,
+    "public_chance": 0.14453426677489303,
+    "n": 40000
+   }
+  },
+  {
+   "mode": "team",
+   "a": "tom2:models/retrained/spades_model_ToM2_team_comp_base.pth:models/retrained/spades_model_ToM2_1_team_comp.pth:models/retrained/spades_model_ToM2_2_team_comp.pth:models/retrained/spades_model_ToM0_team.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0337,
+    0.009623516876621295
+   ],
+   "margin": [
+    0.0674,
+    0.01924703375324259
+   ],
+   "win_rate": [
+    0.516,
+    0.003728909094173056
+   ],
+   "tie_rate": 0.2976,
+   "predictor": {
+    "accuracy": 0.3791,
+    "chance": 0.20153683080808338,
+    "n": 40000
+   },
+   "tom2": {
+    "tom2_share": 0.5,
+    "public_accuracy": 0.27985,
+    "public_chance": 0.1444448322510841,
+    "n": 40000
+   }
+  },
+  {
+   "mode": "team",
+   "a": "tom2zero:models/retrained/spades_model_ToM2_team_comp_base.pth:models/retrained/spades_model_ToM2_1_team_comp.pth:models/retrained/spades_model_ToM2_2_team_comp.pth:models/retrained/spades_model_ToM0_team.pth",
+   "b": "tom0:models/retrained/spades_model_ToM0_team.pth",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    2.0329,
+    0.009605664188680611
+   ],
+   "margin": [
+    0.0658,
+    0.019211328377361222
+   ],
+   "win_rate": [
+    0.51555,
+    0.0037290840050477995
+   ],
+   "tie_rate": 0.2975,
+   "predictor": {
+    "accuracy": 0.379025,
+    "chance": 0.2014714835858612,
+    "n": 40000
+   },
+   "tom2": {
+    "tom2_share": 0.5,
+    "public_accuracy": 0.279475,
+    "public_chance": 0.14441235119047796,
+    "n": 40000
+   }
+  },
+  {
+   "mode": "team",
+   "a": "tom2:models/retrained/spades_model_ToM2_team_comp_base.pth:models/retrained/spades_model_ToM2_1_team_comp.pth:models/retrained/spades_model_ToM2_2_team_comp.pth:models/retrained/spades_model_ToM0_team.pth",
+   "b": "heuristic",
+   "games": 10000,
+   "deals": 5000,
+   "tricks_A": [
+    1.9011,
+    0.010311778473563984
+   ],
+   "margin": [
+    -0.1978,
+    0.020623556947127968
+   ],
+   "win_rate": [
+    0.4518,
+    0.004114241806253987
+   ],
+   "tie_rate": 0.3336,
+   "predictor": {
+    "accuracy": 0.3043,
+    "chance": 0.20259912247475012,
+    "n": 40000
+   },
+   "tom2": {
+    "tom2_share": 0.5,
+    "public_accuracy": 0.2455,
+    "public_chance": 0.14496122835498024,
+    "n": 40000
+   }
+  }
+ ]
+}
